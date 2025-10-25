@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atlas Motors — Automotive Solutions</title>
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "tvjdhkcrir");
+</script>
+
+  <meta name="description" content="Atlas Motors — modern, responsive single-file automobile industry demo with interactive inventory, booking and contact forms." />
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa6b2;
+      --accent:#1fb6ff;
+      --accent-2:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --success:#10b981;
+      --danger:#ef4444;
+      --max-width:1200px;
+      --radius:12px;
+      --fade: 300ms cubic-bezier(.2,.9,.3,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1000px 400px at 10% 10%, rgba(124,58,237,0.06), transparent 8%),
+        radial-gradient(800px 300px at 90% 90%, rgba(31,182,255,0.04), transparent 12%),
+        var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:20px;
+      font-size:16px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:24px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#041226;
+      box-shadow: 0 6px 18px rgba(31,182,255,0.08), 0 2px 6px rgba(124,58,237,0.06);
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.2px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .nav-btn{
+      background:transparent;border:0;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:14px;cursor:pointer;
+    }
+    .nav-btn:hover{color:#fff;background:rgba(255,255,255,0.02)}
+    .cta{
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#041226;padding:10px 14px;border-radius:10px;font-weight:600;border:0;cursor:pointer;
+      box-shadow: 0 6px 18px rgba(31,182,255,0.08);
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+    }
+
+    @media (max-width:1000px){
+      .layout{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    /* HERO */
+    .hero{
+      display:flex;
+      gap:20px;
+      align-items:stretch;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border-radius:14px;padding:18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .hero-left{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
+    .hero-left h2{margin:0;font-size:22px}
+    .hero-left p{margin:0;color:var(--muted)}
+    .hero-actions{display:flex;gap:8px;margin-top:10px}
+    .btn{
+      padding:10px 14px;border-radius:10px;border:0;background:var(--glass);color:#dbe9f8;font-weight:600;cursor:pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .btn:hover{transform:translateY(-3px);background:rgba(255,255,255,0.03)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041226}
+    .stat-row{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .stat{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:10px;font-size:13px;color:var(--muted)}
+
+    .search-bar{
+      display:flex;gap:8px;align-items:center;padding:8px;background:rgba(255,255,255,0.02);border-radius:10px;
+    }
+    .search-bar input, .search-bar select{
+      background:transparent;border:0;color:inherit;padding:8px;outline:none;font-size:14px;
+    }
+
+    /* Inventory */
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border-radius:12px;padding:14px;
+    }
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+    .chip{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.015);cursor:pointer;font-size:13px;color:var(--muted)}
+    .chip.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041226;border:0}
+    .range{display:flex;gap:8px;align-items:center}
+    input[type=range]{accent-color:var(--accent);}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:600px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.02);
+      display:flex;flex-direction:column;gap:10px;transition:transform var(--fade), box-shadow var(--fade);
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+    .thumb{
+      height:150px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:rgba(255,255,255,0.15);
+    }
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:700}
+    .tags{display:flex;gap:6px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Sidebar */
+    aside{display:flex;flex-direction:column;gap:12px}
+    .widget{padding:12px;border-radius:12px;background:rgba(255,255,255,0.02)}
+    .mini-form{display:flex;flex-direction:column;gap:8px}
+    .mini-form input, .mini-form select, .mini-form textarea{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;color:inherit;outline:none;
+    }
+    .mini-form button{padding:10px;border-radius:8px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041226;font-weight:600;cursor:pointer}
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.8));z-index:60;
+    }
+    .modal{
+      width:min(920px,94%);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+      display:grid;grid-template-columns:1fr 320px;gap:12px;
+    }
+    @media (max-width:920px){ .modal{grid-template-columns:1fr} }
+    .modal .modal-img{height:220px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#041226}
+    .modal h3{margin:0}
+    .specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .spec{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;font-size:13px;color:var(--muted)}
+
+    /* forms */
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text], input[type=email], input[type=tel], select, textarea{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:inherit;font-size:14px;
+    }
+    .form-row{display:flex;gap:8px}
+    .form-row .col{flex:1}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+    .tiny{font-size:13px;color:var(--muted)}
+    .success{color:var(--success);font-weight:700}
+    .error{color:var(--danger);font-weight:700}
+
+    /* tiny utility */
+    .hidden{display:none}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="site-title">
+    <header>
+      <div class="brand" id="site-title">
+        <div class="logo" aria-hidden="true">AM</div>
+        <div>
+          <h1>Atlas Motors</h1>
+          <p class="muted">Commercial | Fleet | Electric</p>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <button class="nav-btn" data-scroll="inventory">Inventory</button>
+        <button class="nav-btn" data-scroll="book">Book Test Drive</button>
+        <button class="nav-btn" data-scroll="contact">Contact</button>
+        <button class="cta" id="open-quote">Get a Quote</button>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <main>
+        <section class="hero panel" aria-labelledby="hero-title">
+          <div class="hero-left">
+            <h2 id="hero-title">Engineered for performance. Designed for people.</h2>
+            <p class="muted">Transparent pricing. Responsible manufacturing. Scalable fleet solutions — electric and ICE options available.</p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="discover">Explore Inventory</button>
+              <button class="btn" id="compare">Compare Models</button>
+            </div>
+
+            <div class="stat-row" aria-hidden="true">
+              <div class="stat">100+ Models</div>
+              <div class="stat">24/7 Support</div>
+              <div class="stat">3-Year Warranty</div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div class="search-bar" role="search" aria-label="Quick search">
+                <input id="quick-search" type="text" placeholder="Search by model, feature, or code" aria-label="Search models" />
+                <select id="fuel-filter" aria-label="Fuel type">
+                  <option value="">Any fuel</option>
+                  <option value="electric">Electric</option>
+                  <option value="petrol">Petrol</option>
+                  <option value="diesel">Diesel</option>
+                  <option value="hybrid">Hybrid</option>
+                </select>
+                <button class="btn" id="search-btn">Search</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="width:360px;display:flex;flex-direction:column;gap:10px;align-items:stretch">
+            <div class="panel" style="flex:1">
+              <h4 style="margin:0 0 8px 0">Price estimator</h4>
+              <div class="small muted">Select model & options</div>
+              <div style="margin-top:10px">
+                <label class="small">Base price</label>
+                <select id="est-model">
+                  <option value="30000">Falcon S — $30,000</option>
+                  <option value="45000">Orion X — $45,000</option>
+                  <option value="68000">Vanguard GT — $68,000</option>
+                  <option value="52000">Eclipse EV — $52,000</option>
+                </select>
+
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <label style="flex:1" class="small">Warranty (years)</label>
+                  <label style="width:64px;text-align:right" class="small">3</label>
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+                  <label class="small" style="flex:1">Options</label>
+                  <label style="font-size:13px" class="small">$</label>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:6px">
+                  <input type="checkbox" id="opt-deluxe" /> <label for="opt-deluxe" class="small muted">Deluxe package (+$3,200)</label>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:6px">
+                  <input type="checkbox" id="opt-safety" /> <label for="opt-safety" class="small muted">Advanced safety (+$1,100)</label>
+                </div>
+
+                <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+                  <div class="small muted">Estimated OTD</div>
+                  <div id="est-price" style="font-weight:800">$30,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" style="padding:12px">
+              <h4 style="margin:0 0 8px 0">Quick actions</h4>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <button class="chip" id="filter-electric">Electric</button>
+                <button class="chip" id="filter-fleet">Fleet Deals</button>
+                <button class="chip" id="filter-special">Special Offers</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="inventory" class="panel" style="margin-top:18px" aria-labelledby="inventory-title">
+          <h3 id="inventory-title" style="margin:0 0 10px 0">Available Models</h3>
+
+          <div class="controls">
+            <div class="muted small">Filter:</div>
+            <button class="chip" data-filter="all">All</button>
+            <button class="chip" data-filter="electric">Electric</button>
+            <button class="chip" data-filter="petrol">Petrol</button>
+            <button class="chip" data-filter="diesel">Diesel</button>
+            <div style="flex:1"></div>
+
+            <div class="range small muted">Sort:
+              <select id="sort-select" style="background:transparent;border:0;color:inherit">
+                <option value="relevance">Relevance</option>
+                <option value="price-asc">Price ↑</option>
+                <option value="price-desc">Price ↓</option>
+                <option value="range">Range</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="inventory-grid" class="grid" aria-live="polite">
+            <!-- cards injected by JS -->
+          </div>
+        </section>
+
+        <section id="book" class="panel" style="margin-top:18px" aria-labelledby="book-title">
+          <h3 id="book-title" style="margin:0 0 10px 0">Book a Test Drive</h3>
+          <form id="book-form" aria-describedby="book-desc">
+            <div id="book-desc" class="small muted">Fill required fields. A confirmation will appear on success.</div>
+
+            <div class="form-row">
+              <div class="col">
+                <label class="small">Full name</label>
+                <input type="text" id="book-name" required placeholder="Jane Doe" />
+              </div>
+              <div class="col">
+                <label class="small">Phone</label>
+                <input type="tel" id="book-phone" required placeholder="+1 555 555 5555" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="col">
+                <label class="small">Select model</label>
+                <select id="book-model" required>
+                  <option value="Falcon S">Falcon S</option>
+                  <option value="Orion X">Orion X</option>
+                  <option value="Vanguard GT">Vanguard GT</option>
+                  <option value="Eclipse EV">Eclipse EV</option>
+                </select>
+              </div>
+              <div style="width:160px">
+                <label class="small">Date</label>
+                <input type="date" id="book-date" required />
+              </div>
+            </div>
+
+            <label class="small">Notes</label>
+            <textarea id="book-notes" rows="3" placeholder="Any preferences or accessibility requirements"></textarea>
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn btn-primary" type="submit">Confirm Booking</button>
+              <div id="book-feedback" class="small muted" aria-live="polite"></div>
+            </div>
+          </form>
+        </section>
+
+        <section id="contact" class="panel" style="margin-top:18px" aria-labelledby="contact-title">
+          <h3 id="contact-title" style="margin:0 0 10px 0">Contact</h3>
+          <form id="contact-form">
+            <label class="small">Email</label>
+            <input type="email" id="contact-email" required placeholder="you@example.com" />
+            <label class="small">Message</label>
+            <textarea id="contact-message" rows="4" placeholder="How can we help?"></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" type="submit">Send</button>
+              <div id="contact-feedback" class="small muted" aria-live="polite"></div>
+            </div>
+          </form>
+        </section>
+
+        <footer>
+          <div class="tiny">© Atlas Motors — <span id="year"></span></div>
+          <div class="tiny muted">Made for internal demos. No external assets.</div>
+        </footer>
+      </main>
+
+      <aside>
+        <div class="widget panel">
+          <h4 style="margin:0 0 8px 0">Finance calculator</h4>
+          <form id="finance-form" class="mini-form">
+            <label class="small">Price</label>
+            <input type="text" id="fin-price" value="30000" />
+            <label class="small">Down payment</label>
+            <input type="text" id="fin-down" value="5000" />
+            <label class="small">Term (months)</label>
+            <select id="fin-term">
+              <option value="36">36</option>
+              <option value="48" selected>48</option>
+              <option value="60">60</option>
+            </select>
+            <label class="small">APR (%)</label>
+            <input type="text" id="fin-apr" value="5.5" />
+            <button type="button" id="calc-btn">Calculate</button>
+            <div id="fin-result" class="small muted" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div class="widget panel">
+          <h4 style="margin:0 0 8px 0">Quick contact</h4>
+          <div class="small muted">Call us: +1 800 555 0199</div>
+          <div class="small muted" style="margin-top:6px">Email: sales@atlasmotors.example</div>
+          <div style="margin-top:10px">
+            <button class="chip" id="open-chat">Live Chat</button>
+            <button class="chip" id="open-catalog">Download Catalog (PDF)</button>
+          </div>
+        </div>
+
+        <div class="widget panel">
+          <h4 style="margin:0 0 8px 0">Newsletter</h4>
+          <form id="news-form" class="mini-form">
+            <input type="email" id="news-email" placeholder="email@example.com" />
+            <button type="submit">Subscribe</button>
+            <div id="news-feedback" class="small muted"></div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal structure -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document" aria-labelledby="modal-title">
+      <div>
+        <div class="modal-img" id="modal-img">IMAGE</div>
+        <h3 id="modal-title">Model name</h3>
+        <p id="modal-desc" class="muted">Short description with specs and highlights.</p>
+
+        <div class="specs" id="modal-specs">
+          <!-- specs -->
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-primary" id="modal-book">Book Test Drive</button>
+          <button class="btn" id="modal-close">Close</button>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="margin:0 0 8px 0">Dealer details</h4>
+        <div class="small muted">Atlas Motors — Main Showroom</div>
+        <div style="margin-top:8px">
+          <div class="small"><strong>Price</strong></div>
+          <div id="modal-price" style="font-weight:800;margin-top:6px">$0</div>
+        </div>
+
+        <div style="margin-top:10px">
+          <label class="small">Request a quote</label>
+          <input type="text" id="quote-name" placeholder="Full name" />
+          <input type="text" id="quote-phone" placeholder="Phone" style="margin-top:6px" />
+          <button class="btn btn-primary" id="send-quote" style="margin-top:8px">Request</button>
+          <div id="quote-feedback" class="small muted" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data store: simple inventory
+    const inventory = [
+      { id:1, model:'Falcon S', price:30000, fuel:'petrol', range:420, imgColor:'#1fb6ff', tags:['compact','city'] },
+      { id:2, model:'Orion X', price:45000, fuel:'diesel', range:560, imgColor:'#7c3aed', tags:['suv','family'] },
+      { id:3, model:'Vanguard GT', price:68000, fuel:'petrol', range:480, imgColor:'#ff7ab6', tags:['sport','performance'] },
+      { id:4, model:'Eclipse EV', price:52000, fuel:'electric', range:320, imgColor:'#10b981', tags:['electric','eco'] },
+      { id:5, model:'Atlas Fleet 200', price:38000, fuel:'diesel', range:700, imgColor:'#f59e0b', tags:['fleet','cargo'] },
+      { id:6, model:'Aurora Hybrid', price:41000, fuel:'hybrid', range:500, imgColor:'#06b6d4', tags:['hybrid','eco'] },
+      { id:7, model:'Ranger LX', price:47000, fuel:'petrol', range:640, imgColor:'#ef4444', tags:['offroad','utility'] },
+      { id:8, model:'Nova Mini', price:22000, fuel:'petrol', range:360, imgColor:'#c084fc', tags:['compact','budget'] }
+    ];
+
+    // Utilities
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const fmt = n => n.toLocaleString('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
+
+    // Populate year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Inventory rendering
+    const grid = document.getElementById('inventory-grid');
+
+    function renderInventory(list){
+      grid.innerHTML = '';
+      if(list.length===0){
+        grid.innerHTML = '<div class="muted">No models match your criteria.</div>';
+        return;
+      }
+      for(const car of list){
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.setAttribute('role','article');
+        el.innerHTML = `
+          <div class="thumb" style="background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));position:relative;overflow:hidden">
+            <svg width="100%" height="100%" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+              <rect width="100%" height="100%" fill="${car.imgColor}"></rect>
+            </svg>
+            <div style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,0.25);padding:6px 8px;border-radius:8px;font-weight:700">${car.model}</div>
+          </div>
+          <div>
+            <div class="meta">
+              <div>
+                <div style="font-weight:700">${car.model}</div>
+                <div class="small muted">${car.tags.join(' · ')}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="price">${fmt(car.price)}</div>
+                <div class="small muted">${car.fuel.toUpperCase()}</div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+              <div class="tags">
+                <div class="tag">${car.range} km</div>
+                <div class="tag">Stock #${car.id.toString().padStart(4,'0')}</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn" data-action="details" data-id="${car.id}">Details</button>
+                <button class="btn btn-primary" data-action="book" data-id="${car.id}">Book</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      }
+    }
+
+    // Initial render
+    renderInventory(inventory);
+
+    // Filters and search
+    function applyFilters(){
+      const q = $('#quick-search').value.trim().toLowerCase();
+      const fuel = $('#fuel-filter').value;
+      const activeChip = $$('.controls .chip.active').map(n=>n.dataset.filter)[0] || null;
+      const sort = $('#sort-select').value;
+
+      let list = inventory.filter(c=>{
+        if(fuel && c.fuel !== fuel) return false;
+        if(activeChip && activeChip !== 'all' && c.tags.indexOf(activeChip) === -1 && c.fuel !== activeChip) return false;
+        if(!q) return true;
+        return c.model.toLowerCase().includes(q) || c.tags.join(' ').includes(q) || c.fuel.includes(q);
+      });
+
+      if(sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+      if(sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+      if(sort === 'range') list.sort((a,b)=>b.range-a.range);
+
+      renderInventory(list);
+    }
+
+    $('#search-btn').addEventListener('click', applyFilters);
+    $('#quick-search').addEventListener('keydown', e=>{ if(e.key === 'Enter') applyFilters(); });
+    $('#fuel-filter').addEventListener('change', applyFilters);
+    $('#sort-select').addEventListener('change', applyFilters);
+
+    document.addEventListener('click', (e)=>{
+      const chip = e.target.closest('.chip[data-filter]');
+      if(chip){
+        $$('.controls .chip').forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        applyFilters();
+        return;
+      }
+
+      const action = e.target.closest('[data-action]');
+      if(action){
+        const id = Number(action.dataset.id);
+        const car = inventory.find(c=>c.id===id);
+        if(action.dataset.action === 'details') openModal(car);
+        if(action.dataset.action === 'book') prefillBooking(car);
+      }
+    });
+
+    // Modal behavior
+    const backdrop = $('#modal-backdrop');
+    const modalTitle = $('#modal-title');
+    const modalImg = $('#modal-img');
+    const modalDesc = $('#modal-desc');
+    const modalPrice = $('#modal-price');
+    const modalSpecs = $('#modal-specs');
+    const quoteFeedback = $('#quote-feedback');
+
+    function openModal(car){
+      modalTitle.textContent = car.model;
+      modalDesc.textContent = `The ${car.model} — ${car.tags.join(', ')}. Efficient, reliable, engineered for purpose.`;
+      modalPrice.textContent = fmt(car.price);
+      modalImg.style.background = `linear-gradient(135deg, ${car.imgColor}, rgba(0,0,0,0.12))`;
+      modalImg.textContent = car.model.split(' ')[0];
+      modalSpecs.innerHTML = '';
+      const specs = [
+        ['Fuel', car.fuel],
+        ['Range (km)', car.range],
+        ['Price', fmt(car.price)]
+      ];
+      specs.forEach(s=>{
+        const el = document.createElement('div'); el.className='spec'; el.textContent = s.join(': '); modalSpecs.appendChild(el);
+      });
+
+      backdrop.style.display = 'grid';
+      backdrop.setAttribute('aria-hidden','false');
+    }
+
+    $('#modal-close').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModal(); });
+    function closeModal(){
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden','true');
+      quoteFeedback.textContent = '';
+    }
+
+    // Prefill booking form
+    function prefillBooking(car){
+      $('#book-model').value = car.model;
+      $('#book-date').focus();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    $('#modal-book').addEventListener('click', ()=>{
+      prefillBooking(inventory[0]);
+      closeModal();
+    });
+
+    // Quote request
+    $('#send-quote').addEventListener('click', ()=>{
+      const name = $('#quote-name').value.trim();
+      const phone = $('#quote-phone').value.trim();
+      if(!name || !phone){
+        quoteFeedback.textContent = 'Name and phone required.';
+        quoteFeedback.className = 'small error';
+        return;
+      }
+      quoteFeedback.className = 'small success';
+      quoteFeedback.textContent = 'Quote requested. Dealer will contact you within 24 hours.';
+      $('#send-quote').disabled = true;
+      setTimeout(()=>{ $('#send-quote').disabled = false; }, 3000);
+    });
+
+    // Booking form submission
+    $('#book-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = $('#book-name').value.trim();
+      const phone = $('#book-phone').value.trim();
+      const model = $('#book-model').value;
+      const date = $('#book-date').value;
+      if(!name || !phone || !model || !date){
+        $('#book-feedback').textContent = 'Complete required fields.';
+        $('#book-feedback').className = 'small error';
+        return;
+      }
+      $('#book-feedback').className = 'small success';
+      $('#book-feedback').textContent = `Test drive confirmed for ${model} on ${date}.`;
+      e.target.reset();
+      setTimeout(()=>$('#book-feedback').textContent = '', 4000);
+    });
+
+    // Contact form
+    $('#contact-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = $('#contact-email').value.trim();
+      const msg = $('#contact-message').value.trim();
+      if(!email){
+        $('#contact-feedback').textContent = 'Email required.';
+        $('#contact-feedback').className = 'small error';
+        return;
+      }
+      $('#contact-feedback').className = 'small success';
+      $('#contact-feedback').textContent = 'Message received. We will respond by email.';
+      e.target.reset();
+      setTimeout(()=>$('#contact-feedback').textContent = '', 4000);
+    });
+
+    // Newsletter
+    $('#news-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = $('#news-email').value.trim();
+      const fb = $('#news-feedback');
+      if(!email){ fb.textContent='Enter an email.'; fb.className='small error'; return; }
+      fb.className='small success'; fb.textContent = 'Subscribed.';
+      e.target.reset();
+      setTimeout(()=>{ fb.textContent=''; fb.className='small muted'; }, 3000);
+    });
+
+    // Finance calculator
+    $('#calc-btn').addEventListener('click', ()=>{
+      const price = Number($('#fin-price').value.replace(/[^0-9.-]+/g,"")) || 0;
+      const down = Number($('#fin-down').value.replace(/[^0-9.-]+/g,"")) || 0;
+      const term = Number($('#fin-term').value);
+      const apr = Number($('#fin-apr').value) || 0;
+      if(price <= 0 || term<=0){ $('#fin-result').textContent = 'Enter valid values.'; return; }
+      const principal = Math.max(0, price - down);
+      const monthlyRate = apr / 100 / 12;
+      const payment = monthlyRate === 0 ? principal / term : (principal * monthlyRate) / (1 - Math.pow(1+monthlyRate, -term));
+      $('#fin-result').textContent = `Monthly: ${payment.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})}`;
+    });
+
+    // Price estimator
+    function recalcEstimator(){
+      let base = Number($('#est-model').value) || 0;
+      if($('#opt-deluxe').checked) base += 3200;
+      if($('#opt-safety').checked) base += 1100;
+      $('#est-price').textContent = fmt(base);
+    }
+    $('#est-model').addEventListener('change', recalcEstimator);
+    $('#opt-deluxe').addEventListener('change', recalcEstimator);
+    $('#opt-safety').addEventListener('change', recalcEstimator);
+    recalcEstimator();
+
+    // Header actions
+    $('#discover').addEventListener('click', ()=>{ document.getElementById('inventory').scrollIntoView({behavior:'smooth'}); });
+    $('#open-quote').addEventListener('click', ()=>{ openModal(inventory[0]); });
+
+    // Quick nav buttons
+    Array.from(document.querySelectorAll('button[data-scroll]')).forEach(btn=>{
+      btn.addEventListener('click', ()=>{ document.getElementById(btn.dataset.scroll).scrollIntoView({behavior:'smooth'}); });
+    });
+
+    // Quick actions (chips)
+    $('#filter-electric').addEventListener('click', ()=>{ $('#fuel-filter').value='electric'; applyFilters(); });
+    $('#filter-fleet').addEventListener('click', ()=>{ $$('.controls .chip').forEach(c=>c.classList.remove('active')); const c = $$('.controls .chip[data-filter="all"]')[0]; c && c.classList.add('active'); applyFilters(); alertAction('Fleet deals filter applied'); });
+    $('#filter-special').addEventListener('click', ()=>{ alertAction('Special offers toggled'); });
+
+    // Simple live alert action without external deps
+    function alertAction(msg){
+      const a = document.createElement('div');
+      a.textContent = msg; a.style.position='fixed'; a.style.right='20px'; a.style.bottom='20px';
+      a.style.background='linear-gradient(90deg,var(--accent),var(--accent-2))'; a.style.color='#041226';
+      a.style.padding='10px 14px'; a.style.borderRadius='10px'; a.style.boxShadow='0 8px 24px rgba(2,6,23,0.6)';
+      document.body.appendChild(a);
+      setTimeout(()=>a.remove(),2200);
+    }
+
+    // Simulate "download catalog" action (create simple in-memory PDF-like blob)
+    $('#open-catalog').addEventListener('click', ()=>{
+      const content = `Atlas Motors Catalog\n\nModels:\n${inventory.map(i=>i.model+" — "+fmt(i.price)).join('\n')}`;
+      const blob = new Blob([content], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'atlas-catalog.txt'; document.body.appendChild(a); a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Live Chat placeholder (non-network)
+    $('#open-chat').addEventListener('click', ()=>{
+      alertAction('Live chat initiated. An agent will respond shortly.');
+    });
+
+    // Lightweight accessibility: close modal with Esc
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+    // Small progressive enhancement: populate grid with filter chips
+    (function init(){
+      // Mark 'All' as active default
+      const allChip = $$('.controls .chip[data-filter="all"]')[0];
+      if(allChip) allChip.classList.add('active');
+    })();
+
+    // Prevent form submission default on Enter for some inputs
+    document.querySelectorAll('input').forEach(i=>{
+      i.addEventListener('keypress', (e)=>{ if(e.key === 'Enter' && i.type !== 'submit' && i.tagName.toLowerCase() !== 'textarea') e.preventDefault(); });
+    });
+
+    // Small ARIA and keyboard improvements:
+    // Make modal focus trap simple: focus first interactive element when opened
+    const focusableSelectors = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    backdrop.addEventListener('transitionend', ()=>{
+      if(backdrop.style.display === 'grid'){
+        const f = backdrop.querySelector(focusableSelectors);
+        f && f.focus();
+      }
+    });
+  </script>
+</body>
+</html>
